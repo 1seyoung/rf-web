@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도면 편집기 - RoomFlow</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/layout-editor.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏠 도면 편집기</h1>
+            <p>클릭/드래그로 방을 그려보세요</p>
+        </header>
+
+        <main class="editor-layout">
+            <!-- 툴바 -->
+            <aside class="toolbar">
+                <div class="tool-section">
+                    <h3>공간 타입</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn active" data-type="room1">
+                            <span class="icon">1️⃣</span>
+                            <span class="label">방1</span>
+                        </button>
+                        <button class="tool-btn" data-type="room2">
+                            <span class="icon">2️⃣</span>
+                            <span class="label">방2</span>
+                        </button>
+                        <button class="tool-btn" data-type="room3">
+                            <span class="icon">3️⃣</span>
+                            <span class="label">방3</span>
+                        </button>
+                        <button class="tool-btn" data-type="kitchen">
+                            <span class="icon">🍳</span>
+                            <span class="label">부엌</span>
+                        </button>
+                        <button class="tool-btn" data-type="bathroom">
+                            <span class="icon">🚿</span>
+                            <span class="label">화장실</span>
+                        </button>
+                        <button class="tool-btn" data-type="entrance">
+                            <span class="icon">🚪</span>
+                            <span class="label">현관</span>
+                        </button>
+                        <button class="tool-btn" data-type="corridor">
+                            <span class="icon">🚶</span>
+                            <span class="label">복도</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>요소</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn" data-type="wall">
+                            <span class="icon">🧱</span>
+                            <span class="label">벽</span>
+                        </button>
+                        <button class="tool-btn" data-type="door">
+                            <span class="icon">🚪</span>
+                            <span class="label">문</span>
+                        </button>
+                        <button class="tool-btn" data-type="window">
+                            <span class="icon">🪟</span>
+                            <span class="label">창문</span>
+                        </button>
+                        <button class="tool-btn" data-type="empty">
+                            <span class="icon">🗑️</span>
+                            <span class="label">지우개</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>도구</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rectMode">
+                        <span>사각형 모드</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="gridLines" checked>
+                        <span>그리드 표시</span>
+                    </label>
+                    <button class="btn btn-primary" id="autoWallBtn" style="width: 100%; margin-top: 8px;">🧱 자동 벽 생성</button>
+                </div>
+
+                <div class="tool-section" style="background: #fff3cd; padding: 12px; border-radius: 8px;">
+                    <h3 style="color: #856404;">💡 사용 팁</h3>
+                    <ul style="font-size: 0.85rem; color: #856404; margin-left: 16px; line-height: 1.6;">
+                        <li>공간 먼저 그리기</li>
+                        <li>자동 벽 생성 클릭</li>
+                        <li>문/창문 수동 배치</li>
+                        <li>L자형도 가능!</li>
+                    </ul>
+                </div>
+
+                <div class="tool-section">
+                    <button class="btn btn-secondary" id="clearBtn">초기화</button>
+                    <button class="btn btn-secondary" id="undoBtn">되돌리기</button>
+                </div>
+            </aside>
+
+            <!-- 캔버스 영역 -->
+            <section class="canvas-area">
+                <div class="canvas-controls">
+                    <div class="control-group">
+                        <label>그리드 크기:</label>
+                        <select id="gridSize">
+                            <option value="10">10x10 (5m x 5m)</option>
+                            <option value="15" selected>15x15 (7.5m x 7.5m)</option>
+                            <option value="20">20x20 (10m x 10m)</option>
+                            <option value="25">25x25 (12.5m x 12.5m)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <span class="info">셀 크기: 50cm | 실제: <span id="actualSize">7.5m x 7.5m</span></span>
+                    </div>
+                    <div class="control-group" style="background: #ffe0e0; padding: 8px; border-left: 3px solid #DC143C;">
+                        <strong style="color: #DC143C;">⬇️ 현관 방향: 아래쪽 (남쪽 고정)</strong>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="gridCanvas"></canvas>
+                </div>
+
+                <div class="canvas-info">
+                    <div class="info-item">
+                        <strong>현재 브러시:</strong> 
+                        <span id="currentBrush">거실 🛋️</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>마우스 위치:</strong> 
+                        <span id="mousePos">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 데이터 미리보기 -->
+            <aside class="preview-panel">
+                <h3>데이터 미리보기</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">방1:</span>
+                        <span class="stat-value" id="stat-room1">0칸</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">방2:</span>
+                        <span class="stat-value" id="stat-room2">0칸</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">방3:</span>
+                        <span class="stat-value" id="stat-room3">0칸</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">부엌:</span>
+                        <span class="stat-value" id="stat-kitchen">0칸</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">화장실:</span>
+                        <span class="stat-value" id="stat-bathroom">0칸</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">현관:</span>
+                        <span class="stat-value" id="stat-entrance">0칸</span>
+                    </div>
+                </div>
+
+                <h3>JSON 데이터</h3>
+                <pre id="jsonPreview">{}</pre>
+
+                <button class="btn btn-primary" id="saveBtn">저장하고 다음</button>
+                <a href="index.html" class="btn btn-secondary">취소</a>
+            </aside>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/grid-manager.js"></script>
+    <script src="js/canvas-renderer.js"></script>
+    <script src="js/layout-editor.js"></script>
+</body>
+</html>

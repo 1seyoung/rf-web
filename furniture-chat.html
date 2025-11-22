@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 가구 배치 - RoomFlow</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/furniture-chat.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🤖 AI 인테리어 어시스턴트</h1>
+            <p>AI와 대화하며 가구를 배치하세요</p>
+        </header>
+
+        <main class="chat-layout">
+            <!-- 왼쪽: 도면 + 가구 캔버스 (60%) -->
+            <section class="canvas-section">
+                <div class="canvas-header">
+                    <h2>도면 미리보기</h2>
+                    <div class="canvas-controls">
+                        <button class="btn-icon" id="zoomIn" title="확대">🔍+</button>
+                        <button class="btn-icon" id="zoomOut" title="축소">🔍-</button>
+                        <button class="btn-icon" id="resetView" title="초기화">🔄</button>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="furnitureCanvas"></canvas>
+                </div>
+
+                <div class="canvas-info">
+                    <div class="info-group">
+                        <span class="label">배치된 가구:</span>
+                        <span class="value" id="furnitureCount">0개</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="label">선택:</span>
+                        <span class="value" id="selectedFurniture">없음</span>
+                    </div>
+                </div>
+
+                <!-- 가구 범례 -->
+                <div class="furniture-legend">
+                    <h3>가구 범례</h3>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FFB6C1;"></div>
+                            <span>침대</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #87CEEB;"></div>
+                            <span>소파</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #DDA0DD;"></div>
+                            <span>책상</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #F0E68C;"></div>
+                            <span>식탁</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #D3D3D3;"></div>
+                            <span>기타</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 오른쪽: AI 채팅 (40%) -->
+            <section class="chat-section">
+                <div class="chat-header">
+                    <div class="ai-avatar">🤖</div>
+                    <div class="ai-info">
+                        <h3>AI 어시스턴트</h3>
+                        <span class="status" id="aiStatus">대기 중</span>
+                    </div>
+                    <button class="btn-icon" id="resetChat" title="대화 초기화">🗑️</button>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- 메시지가 여기에 추가됨 -->
+                    <div class="message ai-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                안녕하세요! 👋<br><br>
+                                도면 분석이 완료되었습니다.<br>
+                                원하시는 인테리어 스타일을 말씀해주세요!<br><br>
+                                예시:<br>
+                                • "미니멀한 북유럽 스타일"<br>
+                                • "따뜻한 빈티지 감성"<br>
+                                • "모던한 블랙&화이트"
+                            </div>
+                            <div class="message-time">방금 전</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <textarea 
+                        id="chatInput" 
+                        placeholder="메시지를 입력하세요... (예: 침대랑 책상 넣어줘)"
+                        rows="3"
+                    ></textarea>
+                    <button class="btn btn-primary" id="sendBtn">
+                        <span>전송</span>
+                        <span class="icon">📤</span>
+                    </button>
+                </div>
+
+                <!-- 빠른 응답 버튼 -->
+                <div class="quick-replies" id="quickReplies">
+                    <button class="quick-reply-btn" data-message="미니멀한 북유럽 스타일">
+                        🌿 북유럽 스타일
+                    </button>
+                    <button class="quick-reply-btn" data-message="모던한 블랙&화이트">
+                        ⚫ 모던 스타일
+                    </button>
+                    <button class="quick-reply-btn" data-message="따뜻한 빈티지 감성">
+                        🏛️ 빈티지 감성
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <div class="action-bar">
+            <a href="layout-editor.html" class="btn btn-secondary">← 도면 수정</a>
+            <button class="btn btn-primary" id="completeBtn">가구 추천 받기 →</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/grid-manager.js"></script>
+    <script src="js/furniture-manager.js"></script>
+    <script src="js/furniture-renderer.js"></script>
+    <script src="js/chat-manager.js"></script>
+    <script src="js/furniture-chat.js"></script>
+</body>
+</html>
