@@ -1,0 +1,374 @@
+/* 채팅 레이아웃 (60:40 분할) */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: var(--spacing-lg);
+    background: white;
+    border: 2px solid #e0e0e0;
+    min-height: 700px;
+}
+
+/* 왼쪽: 캔버스 섹션 */
+.canvas-section {
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #e0e0e0;
+    padding: var(--spacing-lg);
+}
+
+.canvas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.canvas-header h2 {
+    font-size: 1.2rem;
+    color: #000;
+    font-weight: 700;
+}
+
+.canvas-controls {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    border-color: var(--primary-color);
+    background: #fafafa;
+}
+
+.canvas-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 3px solid #000;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+#furnitureCanvas {
+    cursor: grab;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#furnitureCanvas:active {
+    cursor: grabbing;
+}
+
+.canvas-info {
+    display: flex;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+}
+
+.info-group {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+}
+
+.info-group .label {
+    font-weight: 600;
+    color: #666;
+}
+
+.info-group .value {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* 가구 범례 */
+.furniture-legend {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+}
+
+.furniture-legend h3 {
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: var(--spacing-sm);
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #333;
+}
+
+/* 오른쪽: 채팅 섹션 */
+.chat-section {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.ai-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.ai-info {
+    flex: 1;
+}
+
+.ai-info h3 {
+    font-size: 1rem;
+    color: #000;
+    margin-bottom: var(--spacing-xs);
+}
+
+.status {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.status.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 채팅 메시지 영역 */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-md);
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    margin-bottom: var(--spacing-md);
+    max-height: 400px;
+}
+
+.message {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.message-content {
+    flex: 1;
+}
+
+.message-text {
+    padding: var(--spacing-md);
+    border: 1px solid #e0e0e0;
+    background: white;
+    line-height: 1.6;
+}
+
+.ai-message .message-text {
+    border-left: 3px solid var(--primary-color);
+}
+
+.user-message {
+    flex-direction: row-reverse;
+}
+
+.user-message .message-text {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: var(--spacing-xs);
+}
+
+.user-message .message-time {
+    text-align: right;
+}
+
+/* 타이핑 인디케이터 */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: var(--spacing-sm);
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #999;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 채팅 입력 영역 */
+.chat-input-area {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+#chatInput {
+    flex: 1;
+    padding: var(--spacing-md);
+    border: 2px solid #e0e0e0;
+    font-family: var(--font-family);
+    font-size: 0.95rem;
+    resize: none;
+    transition: border-color 0.2s ease;
+}
+
+#chatInput:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+#sendBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) var(--spacing-lg);
+    white-space: nowrap;
+}
+
+#sendBtn .icon {
+    font-size: 1.2rem;
+}
+
+/* 빠른 응답 버튼 */
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.quick-reply-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid #e0e0e0;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.quick-reply-btn:hover {
+    border-color: var(--primary-color);
+    background: #fafafa;
+}
+
+/* 하단 액션 바 */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-top: none;
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .canvas-section {
+        border-right: none;
+        border-bottom: 2px solid #e0e0e0;
+    }
+}
+
+/* 스크롤바 스타일 */
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #ccc;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}

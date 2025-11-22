@@ -1,0 +1,233 @@
+/* 도면 편집기 레이아웃 */
+.editor-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr 300px;
+    gap: var(--spacing-lg);
+    background: white;
+    border-radius: 0;
+    padding: var(--spacing-lg);
+    box-shadow: none;
+    border: 2px solid #e0e0e0;
+    min-height: 700px;
+}
+
+/* 툴바 */
+.toolbar {
+    background: #f9f9f9;
+    border-radius: 0;
+    padding: var(--spacing-md);
+    height: fit-content;
+    border: 1px solid #e0e0e0;
+}
+
+.tool-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.tool-section h3 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tool-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.tool-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tool-btn:hover {
+    border-color: #333;
+    background: #fafafa;
+}
+
+.tool-btn.active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+}
+
+.tool-btn .icon {
+    font-size: 1.5rem;
+}
+
+.tool-btn .label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    cursor: pointer;
+}
+
+/* 캔버스 영역 */
+.canvas-area {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.canvas-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: var(--spacing-md);
+    background: #f9f9f9;
+    border-radius: 0;
+    border: 1px solid #e0e0e0;
+    gap: var(--spacing-sm);
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.control-group label {
+    font-weight: 600;
+    color: #666;
+}
+
+.control-group select {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+
+.control-group .info {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.canvas-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 2px solid #333;
+    border-radius: 0;
+    padding: var(--spacing-lg);
+    min-height: 500px;
+}
+
+#gridCanvas {
+    border: 3px solid #000;
+    cursor: crosshair;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.canvas-info {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: #f9f9f9;
+    border-radius: 0;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+}
+
+.info-item strong {
+    color: #666;
+    margin-right: var(--spacing-xs);
+}
+
+#currentBrush {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 미리보기 패널 */
+.preview-panel {
+    background: #f9f9f9;
+    border-radius: 0;
+    padding: var(--spacing-md);
+    height: fit-content;
+    border: 1px solid #e0e0e0;
+}
+
+.preview-panel h3 {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-md);
+    color: #000;
+    font-weight: 700;
+}
+
+.stats {
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+    background: white;
+    border-radius: 0;
+    border: 1px solid #e0e0e0;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+#jsonPreview {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    padding: var(--spacing-md);
+    font-size: 0.75rem;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: var(--spacing-md);
+    color: #333;
+    font-family: 'Courier New', monospace;
+}
+
+.preview-panel .btn {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* 반응형 */
+@media (max-width: 1024px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .toolbar, .preview-panel {
+        max-width: 100%;
+    }
+}
